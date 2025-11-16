@@ -2,13 +2,25 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
  */
+
 package com.ies9021.snr.controller;
+
+import javax.swing.JOptionPane;
+import com.ies9021.snr.dao.DictionaryDAO;
+import com.ies9021.snr.model.Dictionary;
+import javax.swing.table.DefaultTableModel;
 
 /**
  *
  * @author Gama
  */
+
+
+
+
 public class CRUD extends javax.swing.JFrame {
+    
+     DictionaryDAO dao = new DictionaryDAO();
 
     /**
      * Creates new form CRUD
@@ -28,87 +40,179 @@ public class CRUD extends javax.swing.JFrame {
 
         jLabel1 = new javax.swing.JLabel();
         jPanel1 = new javax.swing.JPanel();
-        jLabel3 = new javax.swing.JLabel();
-        jButton1 = new javax.swing.JButton();
-        jButton2 = new javax.swing.JButton();
-        jButton3 = new javax.swing.JButton();
-        jButton4 = new javax.swing.JButton();
-        jButton5 = new javax.swing.JButton();
-        jTextField1 = new javax.swing.JTextField();
+        jPanel2 = new javax.swing.JPanel();
+        btnSave = new javax.swing.JButton();
+        btnEdit = new javax.swing.JButton();
+        btnDelete = new javax.swing.JButton();
+        txtId = new javax.swing.JTextField();
+        txtWord = new javax.swing.JTextField();
+        jLabel5 = new javax.swing.JLabel();
+        jLabel6 = new javax.swing.JLabel();
+        btnShow = new javax.swing.JButton();
+        btnShowLast = new javax.swing.JButton();
+        jPanel3 = new javax.swing.JPanel();
+        jScrollPane1 = new javax.swing.JScrollPane();
+        jTable1 = new javax.swing.JTable();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
-        jLabel3.setFont(new java.awt.Font("Arial", 0, 24)); // NOI18N
-        jLabel3.setText("Palabras prohibidas");
+        jPanel2.setBorder(javax.swing.BorderFactory.createTitledBorder("Datos palabra"));
 
-        jButton1.setText("Cargar");
-        jButton1.addActionListener(new java.awt.event.ActionListener() {
+        btnSave.setText("Guardar");
+        btnSave.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                jButton1ActionPerformed(evt);
+                btnSaveActionPerformed(evt);
             }
         });
 
-        jButton2.setText("Agregar");
+        btnEdit.setText("Modificar");
+        btnEdit.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnEditActionPerformed(evt);
+            }
+        });
 
-        jButton3.setText("Actualizar");
+        btnDelete.setText("Eliminar");
+        btnDelete.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnDeleteActionPerformed(evt);
+            }
+        });
 
-        jButton4.setText("Eliminar");
+        txtWord.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                txtWordActionPerformed(evt);
+            }
+        });
 
-        jButton5.setText("Limpiar");
+        jLabel5.setText("ID:");
+
+        jLabel6.setText("Palabra:");
+
+        btnShow.setText("Mostrar todo");
+        btnShow.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnShowActionPerformed(evt);
+            }
+        });
+
+        btnShowLast.setText("Mostrar ultimos 10");
+        btnShowLast.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnShowLastActionPerformed(evt);
+            }
+        });
+
+        javax.swing.GroupLayout jPanel2Layout = new javax.swing.GroupLayout(jPanel2);
+        jPanel2.setLayout(jPanel2Layout);
+        jPanel2Layout.setHorizontalGroup(
+            jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel2Layout.createSequentialGroup()
+                .addGap(0, 70, Short.MAX_VALUE)
+                .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(jLabel5, javax.swing.GroupLayout.Alignment.TRAILING)
+                    .addComponent(jLabel6, javax.swing.GroupLayout.Alignment.TRAILING))
+                .addGap(18, 18, 18)
+                .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(txtWord, javax.swing.GroupLayout.PREFERRED_SIZE, 71, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(txtId, javax.swing.GroupLayout.PREFERRED_SIZE, 71, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(24, 24, 24))
+            .addGroup(jPanel2Layout.createSequentialGroup()
+                .addGap(15, 15, 15)
+                .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                    .addComponent(btnEdit, javax.swing.GroupLayout.DEFAULT_SIZE, 135, Short.MAX_VALUE)
+                    .addComponent(btnSave, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(btnDelete, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(btnShowLast, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(btnShow, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+        );
+        jPanel2Layout.setVerticalGroup(
+            jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel2Layout.createSequentialGroup()
+                .addGap(20, 20, 20)
+                .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(txtId, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jLabel5))
+                .addGap(9, 9, 9)
+                .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(txtWord, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jLabel6))
+                .addGap(61, 61, 61)
+                .addComponent(btnSave)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addComponent(btnEdit)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addComponent(btnDelete)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addComponent(btnShowLast)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(btnShow)
+                .addContainerGap(93, Short.MAX_VALUE))
+        );
+
+        jPanel3.setBorder(javax.swing.BorderFactory.createTitledBorder("Lista palabras"));
+
+        jTable1.setModel(new javax.swing.table.DefaultTableModel(
+            new Object [][] {
+                {null, null, null, null, null, null},
+                {null, null, null, null, null, null},
+                {null, null, null, null, null, null},
+                {null, null, null, null, null, null}
+            },
+            new String [] {
+                "ID", "Word", "User Create", "User Update", "Date Create", "Date Update"
+            }
+        ));
+        jScrollPane1.setViewportView(jTable1);
+
+        javax.swing.GroupLayout jPanel3Layout = new javax.swing.GroupLayout(jPanel3);
+        jPanel3.setLayout(jPanel3Layout);
+        jPanel3Layout.setHorizontalGroup(
+            jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel3Layout.createSequentialGroup()
+                .addContainerGap()
+                .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 497, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(55, Short.MAX_VALUE))
+        );
+        jPanel3Layout.setVerticalGroup(
+            jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel3Layout.createSequentialGroup()
+                .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 370, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(0, 14, Short.MAX_VALUE))
+        );
 
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
         jPanel1.setLayout(jPanel1Layout);
         jPanel1Layout.setHorizontalGroup(
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel1Layout.createSequentialGroup()
-                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(jPanel1Layout.createSequentialGroup()
-                        .addGap(189, 189, 189)
-                        .addComponent(jLabel3, javax.swing.GroupLayout.PREFERRED_SIZE, 286, javax.swing.GroupLayout.PREFERRED_SIZE))
-                    .addGroup(jPanel1Layout.createSequentialGroup()
-                        .addGap(86, 86, 86)
-                        .addComponent(jButton1)
-                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addGroup(jPanel1Layout.createSequentialGroup()
-                                .addGap(42, 42, 42)
-                                .addComponent(jTextField1, javax.swing.GroupLayout.PREFERRED_SIZE, 189, javax.swing.GroupLayout.PREFERRED_SIZE))
-                            .addGroup(jPanel1Layout.createSequentialGroup()
-                                .addGap(21, 21, 21)
-                                .addComponent(jButton3)
-                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                                .addComponent(jButton2)
-                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                                .addComponent(jButton4)
-                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                                .addComponent(jButton5)))))
-                .addContainerGap(164, Short.MAX_VALUE))
+                .addGap(19, 19, 19)
+                .addComponent(jPanel2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(34, 34, 34)
+                .addComponent(jPanel3, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
         jPanel1Layout.setVerticalGroup(
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel1Layout.createSequentialGroup()
                 .addContainerGap()
-                .addComponent(jLabel3, javax.swing.GroupLayout.PREFERRED_SIZE, 44, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(20, 20, 20)
-                .addComponent(jTextField1, javax.swing.GroupLayout.PREFERRED_SIZE, 38, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(18, 18, 18)
-                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jButton2)
-                    .addComponent(jButton1)
-                    .addComponent(jButton3)
-                    .addComponent(jButton4)
-                    .addComponent(jButton5))
-                .addContainerGap(305, Short.MAX_VALUE))
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                    .addComponent(jPanel2, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(jPanel3, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                .addContainerGap(216, Short.MAX_VALUE))
         );
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
+            .addGroup(layout.createSequentialGroup()
                 .addContainerGap()
-                .addComponent(jLabel1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(jLabel1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(jPanel1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
                 .addContainerGap())
-            .addComponent(jPanel1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -116,16 +220,209 @@ public class CRUD extends javax.swing.JFrame {
                 .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(jLabel1)
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                .addContainerGap(49, Short.MAX_VALUE))
         );
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
-    private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_jButton1ActionPerformed
+    private void modificarPalabra() {
+    // Verificar si hay fila seleccionada
+    int fila = jTable1.getSelectedRow();
+    if (fila == -1) {
+        JOptionPane.showMessageDialog(this, "Seleccione una palabra para modificar");
+        return;
+    }
 
+    // Obtener datos de la fila seleccionada
+    int id = (int) jTable1.getValueAt(fila, 0);   // columna 0 = id_diccionary
+    String palabraActual = (String) jTable1.getValueAt(fila, 1); // columna 1 = word
+
+    // Pedir al usuario la nueva palabra
+    String nuevaPalabra = JOptionPane.showInputDialog(this,
+            "Ingrese la nueva palabra:",
+            palabraActual);
+
+    // Validar entrada
+    // metodo trim sirve para borrar los espacios en blanco, y el metodo isEmpty 
+    //devuelve true si la cadena esta vacia
+    if (nuevaPalabra == null || nuevaPalabra.trim().isEmpty()) {
+        JOptionPane.showMessageDialog(this, "La palabra no puede estar vacía");
+        return;
+    }
+
+    // Crear objeto Dictionary con los datos nuevos
+    Dictionary d = new Dictionary();
+    d.setId_diccionary(id);
+    d.setWord(nuevaPalabra.trim());
+    d.setId_user_update(1); // Ejemplo: usuario que modificó
+
+    // Llamar al DAO para actualizar
+    if (dao.update(d)) {
+        JOptionPane.showMessageDialog(this, "Palabra modificada correctamente");
+        listar(); // Refresca la tabla
+    } else {
+        JOptionPane.showMessageDialog(this, "Error al modificar palabra");
+    }
+}
+    
+    private void eliminarPalabra() {
+    // Verificar si hay fila seleccionada
+    int fila = jTable1.getSelectedRow();
+    if (fila == -1) {
+        JOptionPane.showMessageDialog(this, "Seleccione una palabra para eliminar");
+        return;
+    }
+
+    // Obtener el ID de la palabra desde la tabla
+    int id = (int) jTable1.getValueAt(fila, 0); // columna 0 = id_diccionary
+
+    // Confirmar con el usuario
+    int confirmar = JOptionPane.showConfirmDialog(this,
+            "¿Está seguro de que desea eliminar esta palabra?",
+            "Confirmar eliminación",
+            JOptionPane.YES_NO_OPTION);
+
+    if (confirmar == JOptionPane.YES_OPTION) {
+        boolean resultado = dao.delete(id); // Llamar al DAO
+        if (resultado) {
+            JOptionPane.showMessageDialog(this, "Palabra eliminada correctamente");
+            listar(); // refresca la tabla
+        } else {
+            JOptionPane.showMessageDialog(this, "Error al eliminar palabra");
+        }
+    }
+}
+    
+    
+     private void listar() {
+        // Tomamos el modelo actual de la tabla jTable1
+        DefaultTableModel modelo = (DefaultTableModel) jTable1.getModel();
+
+        // Limpiamos las filas previas
+        modelo.setRowCount(0);
+
+        // Recorremos lo que devuelve el DAO
+        for (Dictionary d : dao.listar()) {
+            modelo.addRow(new Object[]{
+                d.getId_diccionary(),
+                d.getWord(),
+                d.getId_user_create(),
+                d.getId_user_update(),
+                d.getDate_create(),
+                d.getDate_update()
+            });
+        }
+     }
+     
+      private void listarLast() {
+        // Tomamos el modelo actual de la tabla jTable1
+        DefaultTableModel modelo = (DefaultTableModel) jTable1.getModel();
+
+        // Limpiamos las filas previas
+        modelo.setRowCount(0);
+
+        // Recorremos lo que devuelve el DAO
+        for (Dictionary d : dao.listarLast()) {
+            modelo.addRow(new Object[]{
+                d.getId_diccionary(),
+                d.getWord(),
+                d.getId_user_create(),
+                d.getId_user_update(),
+                d.getDate_create(),
+                d.getDate_update()
+            });
+        }
+     }
+     
+     private void agregarPalabra() {
+         
+         // Elimina los espacios de la palabra que se obtiene del campo txtWord. Por ejemplo " hola " lo transforma en "hola".
+        String palabra = txtWord.getText().trim(); 
+         
+            boolean existe = dao.existePalabra(palabra);
+            
+             // Si la palabra que quiero ingresar se encuentra en la tabla, no se agrega               
+                
+             if (existe) {
+                        JOptionPane.showMessageDialog(this, "La palabra ya existe en el diccionario");
+                        return;
+                             }
+             // Se compara la longitud de la palabra, si es corta muestra el mensaje y retorna antes de agregarla
+       if (palabra.length() < 2) {
+        JOptionPane.showMessageDialog(this, "La palabra es demasiado corta");
+        return;
+    }
+       // Se compara la longitud de la palabra, si es larga muestra el mensaje y retorna antes de agregarla
+       
+    if (palabra.length() > 50) {
+        JOptionPane.showMessageDialog(this, "La palabra es demasiado larga");
+        return;
+    }
+    // Se compara la longitud de la palabra, si es corta muestra el mensaje y retorna antes de agregarla
+    if (!palabra.matches("[a-zA-ZáéíóúÁÉÍÓÚñÑ]+")) {
+        JOptionPane.showMessageDialog(this, "Solo se permiten letras");
+        return;
+    }
+        
+            // Empy es un metodo que devuelve true si la palabra obtenida de txtWord esta el campo vacio.
+        if (palabra.isEmpty()) {
+            JOptionPane.showMessageDialog(this, "La palabra no puede estar vacía");
+            return;
+        }
+
+        // Crear objeto Dictionary
+        Dictionary d = new Dictionary();
+        d.setWord(palabra);
+        d.setId_user_create(1); // Por ejemplo, usuario 1
+
+        // Llamar al DAO
+        boolean resultado = dao.add(d);
+
+        if (resultado) {
+            // Joptionpane es una clase utilizada para mostrar dialogos
+            JOptionPane.showMessageDialog(this, "Palabra agregada correctamente");
+            txtWord.setText("");
+        } else {
+            JOptionPane.showMessageDialog(this, "Error al agregar palabra");
+        }
+    }
+     
+    private void btnSaveActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSaveActionPerformed
+        // TODO add your handling code here:
+        agregarPalabra();
+        
+    }//GEN-LAST:event_btnSaveActionPerformed
+
+   
+    
+    private void btnDeleteActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnDeleteActionPerformed
+        // TODO add your handling code here:
+        eliminarPalabra();
+    }//GEN-LAST:event_btnDeleteActionPerformed
+
+    private void txtWordActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtWordActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_txtWordActionPerformed
+
+    private void btnShowActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnShowActionPerformed
+        // TODO add your handling code here:
+        
+        listar();
+     
+    }//GEN-LAST:event_btnShowActionPerformed
+
+    private void btnEditActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnEditActionPerformed
+        // TODO add your handling code here:
+        modificarPalabra();
+    }//GEN-LAST:event_btnEditActionPerformed
+
+    private void btnShowLastActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnShowLastActionPerformed
+        // TODO add your handling code here:
+        listarLast();
+    }//GEN-LAST:event_btnShowLastActionPerformed
+
+    
     /**
      * @param args the command line arguments
      */
@@ -160,16 +457,23 @@ public class CRUD extends javax.swing.JFrame {
             }
         });
     }
+    
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JButton jButton1;
-    private javax.swing.JButton jButton2;
-    private javax.swing.JButton jButton3;
-    private javax.swing.JButton jButton4;
-    private javax.swing.JButton jButton5;
+    private javax.swing.JButton btnDelete;
+    private javax.swing.JButton btnEdit;
+    private javax.swing.JButton btnSave;
+    private javax.swing.JButton btnShow;
+    private javax.swing.JButton btnShowLast;
     private javax.swing.JLabel jLabel1;
-    private javax.swing.JLabel jLabel3;
+    private javax.swing.JLabel jLabel5;
+    private javax.swing.JLabel jLabel6;
     private javax.swing.JPanel jPanel1;
-    private javax.swing.JTextField jTextField1;
+    private javax.swing.JPanel jPanel2;
+    private javax.swing.JPanel jPanel3;
+    private javax.swing.JScrollPane jScrollPane1;
+    private javax.swing.JTable jTable1;
+    private javax.swing.JTextField txtId;
+    private javax.swing.JTextField txtWord;
     // End of variables declaration//GEN-END:variables
 }
