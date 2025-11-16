@@ -5,7 +5,6 @@ import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.SQLException;
 
-public class DbConnection {
 
 public class Conexion {
     // 🔒 Datos de conexión (final = constantes)
