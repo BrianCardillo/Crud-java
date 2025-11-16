@@ -1,0 +1,14 @@
+com\ies9021\snr\controller\CRUD.class
+com\ies9021\snr\controller\CRUD$7.class
+com\ies9021\snr\controller\CRUD$1.class
+com\ies9021\snr\controller\CRUD$3.class
+com\ies9021\snr\controller\CRUD$6.class
+com\ies9021\snr\model\User.class
+com\ies9021\snr\controller\CRUD$2.class
+com\ies9021\snr\dao\DictionaryDAO.class
+com\ies9021\snr\config\Conexion.class
+com\ies9021\snr\controller\CRUD$5.class
+com\ies9021\snr\SNR.class
+com\ies9021\snr\service\IDictionaryDAO.class
+com\ies9021\snr\controller\CRUD$4.class
+com\ies9021\snr\model\Dictionary.class
